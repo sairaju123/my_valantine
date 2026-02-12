@@ -81,10 +81,12 @@ margin:20px;
 }
 
 .slideshow img{
-width:300px;
-height:300px;
+width:320px;
+height:320px;
 object-fit:cover;
 border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.6);
+transition:1s;
 }
 
 .heart{
@@ -96,12 +98,11 @@ animation:float 6s linear infinite;
 0%{transform:translateY(100vh);}
 100%{transform:translateY(-10vh);}
 }
-
 </style>
 </head>
 <body>
 
-<!-- 🔐 PASSWORD SCREEN -->
+<!-- PASSWORD SCREEN -->
 <div id="passwordScreen">
 <h1>Secret Surprise 💖</h1>
 <p>Enter the password to unlock:</p>
@@ -120,23 +121,22 @@ animation:float 6s linear infinite;
 </div>
 </div>
 
-<!-- QUESTIONS -->
-<div id="questionSection" class="hidden"></div>
-
-<!-- FUTURE PROPOSAL -->
-<div id="proposalMode" class="hidden"></div>
-
-<!-- MUSIC -->
-<audio id="bgMusic" loop>
-<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
-</audio>
+<div id="dynamicSection" class="hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
 /* EDIT THESE */
 const correctPassword = "iloveyou";
-const herName = "Sanvika";
+const herName = "My Love";
+
+/* REPLACE WITH YOUR REAL COUPLE PHOTOS */
+const photos = [
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg"
+];
 
 /* PASSWORD */
 function checkPassword(){
@@ -144,8 +144,7 @@ const input = document.getElementById("passwordInput").value;
 if(input === correctPassword){
 document.getElementById("passwordScreen").classList.add("hidden");
 document.getElementById("mainContent").classList.remove("hidden");
-document.getElementById("bgMusic").play();
-document.getElementById("mainText").innerText = 
+document.getElementById("mainText").innerText =
 "Will You Be My Valentine, " + herName + "? 💘";
 }
 else{
@@ -166,6 +165,7 @@ setTimeout(()=>heart.remove(),6000);
 /* CHAOS NO BUTTON */
 let attempts=0;
 const noBtn=document.getElementById("noBtn");
+
 noBtn.addEventListener("mouseover",()=>{
 attempts++;
 noBtn.style.left=Math.random()*80+"%";
@@ -187,19 +187,12 @@ document.getElementById("puppy").src=
 setTimeout(startSlideshow,2000);
 };
 
-/* 📸 SLIDESHOW */
-const photos=[
-"https://picsum.photos/300?1",
-"https://picsum.photos/300?2",
-"https://picsum.photos/300?3"
-];
-
+/* SLIDESHOW */
 let slideIndex=0;
 
 function startSlideshow(){
-const container=document.getElementById("questionSection");
-container.classList.remove("hidden");
-container.innerHTML=`
+document.getElementById("dynamicSection").classList.remove("hidden");
+document.getElementById("dynamicSection").innerHTML=`
 <h2>Our Beautiful Memories 💖</h2>
 <div class="slideshow">
 <img id="slideImage" src="${photos[0]}">
@@ -210,32 +203,45 @@ container.innerHTML=`
 setInterval(()=>{
 slideIndex=(slideIndex+1)%photos.length;
 document.getElementById("slideImage").src=photos[slideIndex];
-},2000);
+},2500);
 }
 
-/* 💖 QUESTIONS */
+/* QUESTIONS */
 function startQuestions(){
-document.getElementById("questionSection").innerHTML=`
+document.getElementById("dynamicSection").innerHTML=`
 <h2>When did you first fall for me, ${herName}? 😌</h2>
 <button onclick="futureProposal()">The first day 💕</button>
 <button onclick="futureProposal()">It grew slowly 🥰</button>
 `;
 }
 
-/* 💍 FUTURE PROPOSAL MODE */
+/* FUTURE PROPOSAL MODE */
 function futureProposal(){
-document.getElementById("questionSection").classList.add("hidden");
-document.getElementById("proposalMode").classList.remove("hidden");
-
-document.getElementById("proposalMode").innerHTML=`
+document.getElementById("dynamicSection").innerHTML=`
 <h1>Future Proposal Mode Activated 💍</h1>
 <h2>${herName}, one day...</h2>
 <h2>I will ask you something even bigger 😌</h2>
 <h1>Will You Marry Me? 💍✨</h1>
 <img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" width="300">
+<button onclick="shareOnWhatsApp()" 
+style="background:#25D366;color:white;">
+Share Our Love On WhatsApp 💚
+</button>
 `;
 
 confetti({particleCount:300,spread:150});
+}
+
+/* WHATSAPP SHARE */
+function shareOnWhatsApp(){
+const websiteURL = window.location.href;
+const message =
+`I just said YES to being ${herName}'s Valentine!!! 💖💍
+This was the cutest surprise ever 😭✨
+
+See it here:
+${websiteURL}`;
+window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,"_blank");
 }
 </script>
 
