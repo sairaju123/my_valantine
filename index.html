@@ -3,199 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Will You Be My Valentine? 💘</title>
+<title>For Someone Special 💖</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
 }
 
 body{
-    height:100vh;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    background:linear-gradient(-45deg,#ff4d6d,#ff8fab,#ffc2d1,#ff4d6d);
-    background-size:400% 400%;
-    animation:gradientMove 10s ease infinite;
-    text-align:center;
-    color:white;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(-45deg,#ff4d6d,#ff8fab,#ffc2d1,#ff4d6d);
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+color:white;
+text-align:center;
 }
 
 @keyframes gradientMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
 }
 
-h1{
-    font-family:'Pacifico',cursive;
-    font-size:3rem;
-    margin-bottom:20px;
-    animation:fadeIn 2s ease;
-}
+.hidden{ display:none; }
 
-@keyframes fadeIn{
-    from{opacity:0; transform:translateY(-20px);}
-    to{opacity:1; transform:translateY(0);}
-}
-
-img{
-    width:250px;
-    border-radius:20px;
-    margin:20px 0;
-    transition:0.5s;
-}
-
-.buttons{
-    position:relative;
-    width:100%;
-    height:150px;
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin:10px;
 }
 
 button{
-    padding:15px 35px;
-    font-size:1.2rem;
-    border:none;
-    border-radius:50px;
-    cursor:pointer;
-    position:absolute;
-    transition:0.3s;
+padding:12px 30px;
+border-radius:40px;
+border:none;
+cursor:pointer;
+margin:10px;
+font-weight:bold;
+transition:0.3s;
 }
 
 #yesBtn{
-    background:white;
-    color:#ff4d6d;
-    left:40%;
-    animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.1);}
-    100%{transform:scale(1);}
+background:white;
+color:#ff4d6d;
+animation:pulse 1.5s infinite;
+position:absolute;
+left:40%;
 }
 
 #noBtn{
-    background:black;
-    color:white;
-    left:55%;
+background:black;
+color:white;
+position:absolute;
+left:55%;
 }
 
-.celebration{
-    font-size:3rem;
-    animation:zoomIn 1s ease forwards;
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
 }
 
-@keyframes zoomIn{
-    from{transform:scale(0);}
-    to{transform:scale(1);}
+img{
+width:250px;
+border-radius:20px;
+margin:20px;
 }
 
-/* Floating hearts */
+.slideshow img{
+width:300px;
+height:300px;
+object-fit:cover;
+border-radius:20px;
+}
+
 .heart{
-    position:absolute;
-    color:white;
-    font-size:20px;
-    animation:float 6s linear infinite;
+position:absolute;
+animation:float 6s linear infinite;
 }
 
 @keyframes float{
-    0%{transform:translateY(100vh); opacity:1;}
-    100%{transform:translateY(-10vh); opacity:0;}
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
 }
+
 </style>
 </head>
-
 <body>
 
-<h1 id="mainText">Will You Be My Valentine? 💘</h1>
-
-<img id="puppy" src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif">
-
-<div class="buttons">
-    <button id="yesBtn">Yes 💖</button>
-    <button id="noBtn">No 😢</button>
+<!-- 🔐 PASSWORD SCREEN -->
+<div id="passwordScreen">
+<h1>Secret Surprise 💖</h1>
+<p>Enter the password to unlock:</p>
+<input type="password" id="passwordInput">
+<button onclick="checkPassword()">Unlock</button>
 </div>
 
-<!-- Confetti library -->
+<!-- MAIN CONTENT -->
+<div id="mainContent" class="hidden">
+<h1 id="mainText"></h1>
+<img id="puppy" src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif">
+
+<div>
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😢</button>
+</div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="questionSection" class="hidden"></div>
+
+<!-- FUTURE PROPOSAL -->
+<div id="proposalMode" class="hidden"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
-const puppy = document.getElementById("puppy");
-const mainText = document.getElementById("mainText");
+/* EDIT THESE */
+const correctPassword = "iloveyou";
+const herName = "Sanvika";
 
-let attempts = 0;
-
-/* Floating hearts */
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * window.innerWidth + "px";
-    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-    document.body.appendChild(heart);
-    setTimeout(()=>{heart.remove()},6000);
+/* PASSWORD */
+function checkPassword(){
+const input = document.getElementById("passwordInput").value;
+if(input === correctPassword){
+document.getElementById("passwordScreen").classList.add("hidden");
+document.getElementById("mainContent").classList.remove("hidden");
+document.getElementById("bgMusic").play();
+document.getElementById("mainText").innerText = 
+"Will You Be My Valentine, " + herName + "? 💘";
 }
-setInterval(createHeart,500);
+else{
+alert("Wrong password 😜");
+}
+}
 
-/* NO button chaos */
-noBtn.addEventListener("mouseover", ()=>{
-    attempts++;
+/* FLOATING HEARTS */
+setInterval(()=>{
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},600);
 
-    const maxX = window.innerWidth - noBtn.offsetWidth;
-    const maxY = window.innerHeight - noBtn.offsetHeight;
-
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
-
-    noBtn.style.left = randomX + "px";
-    noBtn.style.top = randomY + "px";
-
-    if(attempts >= 3){
-        noBtn.style.transform = "scale(0.7)";
-        noBtn.innerText = "Are you sure?? 🥺";
-    }
-
-    if(attempts >= 6){
-        noBtn.innerText = "Yes (I mean No) 😏";
-    }
-
-    if(attempts >= 8){
-        mainText.innerText = "YOU CAN’T ESCAPE LOVE 💘";
-        noBtn.style.transition = "0.1s";
-    }
-
-    if(attempts >= 10){
-        puppy.src = "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif";
-        mainText.innerText = "The puppy will cry if you press No 🥺";
-    }
+/* CHAOS NO BUTTON */
+let attempts=0;
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+attempts++;
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+if(attempts>5){
+document.getElementById("mainText").innerText=
+"You can’t escape love, "+herName+" 😈💘";
+}
 });
 
-/* YES button celebration */
-yesBtn.addEventListener("click", ()=>{
-    document.body.innerHTML = `
-        <h1 class="celebration">SHE SAID YES!!!! 💖💍💖</h1>
-        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" style="width:300px;border-radius:20px;margin-top:20px;">
-        <h2 style="margin-top:20px;">You just made me the happiest person alive 😭💖</h2>
-    `;
+/* YES BUTTON */
+document.getElementById("yesBtn").onclick=()=>{
+confetti({particleCount:200,spread:120});
+document.getElementById("mainText").innerText=
+"SHE SAID YES!!!! 💖💍💖";
+document.getElementById("puppy").src=
+"https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
 
-    for(let i=0;i<200;i++){
-        confetti({
-            particleCount:5,
-            spread:70,
-            origin:{ y:0.6 }
-        });
-    }
-});
+setTimeout(startSlideshow,2000);
+};
+
+/* 📸 SLIDESHOW */
+const photos=[
+"https://picsum.photos/300?1",
+"https://picsum.photos/300?2",
+"https://picsum.photos/300?3"
+];
+
+let slideIndex=0;
+
+function startSlideshow(){
+const container=document.getElementById("questionSection");
+container.classList.remove("hidden");
+container.innerHTML=`
+<h2>Our Beautiful Memories 💖</h2>
+<div class="slideshow">
+<img id="slideImage" src="${photos[0]}">
+</div>
+<button onclick="startQuestions()">Continue 💕</button>
+`;
+
+setInterval(()=>{
+slideIndex=(slideIndex+1)%photos.length;
+document.getElementById("slideImage").src=photos[slideIndex];
+},2000);
+}
+
+/* 💖 QUESTIONS */
+function startQuestions(){
+document.getElementById("questionSection").innerHTML=`
+<h2>When did you first fall for me, ${herName}? 😌</h2>
+<button onclick="futureProposal()">The first day 💕</button>
+<button onclick="futureProposal()">It grew slowly 🥰</button>
+`;
+}
+
+/* 💍 FUTURE PROPOSAL MODE */
+function futureProposal(){
+document.getElementById("questionSection").classList.add("hidden");
+document.getElementById("proposalMode").classList.remove("hidden");
+
+document.getElementById("proposalMode").innerHTML=`
+<h1>Future Proposal Mode Activated 💍</h1>
+<h2>${herName}, one day...</h2>
+<h2>I will ask you something even bigger 😌</h2>
+<h1>Will You Marry Me? 💍✨</h1>
+<img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" width="300">
+`;
+
+confetti({particleCount:300,spread:150});
+}
 </script>
 
 </body>
